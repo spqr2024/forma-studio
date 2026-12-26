@@ -7,7 +7,7 @@ The release inventory is in MANIFEST.txt. The local demo uses synthetic data and
 - Next.js and the public preview use the same page components. The static bundle pre-renders the English and Ukrainian routes and loads the interactive controls locally.
 - The public estimate uses read-only sample contacts and never submits a brief. The printable estimate excludes the contact panel. The Node server still stores and delivers synthetic briefs.
 - Both the domain root and the /forma-studio/ subpath were checked locally. The static browser test inspects all 24 routes, follows a room link and switches language, filters the gallery, verifies the fee and rejects unexpected requests.
-- Repository automation is supplied for CI and Pages. A hosted run, real phones, a public URL and external services are outside this local report. The Lighthouse figures below refer to the previously measured Next.js showcase.
+- See [GitHub Actions](https://github.com/spqr2024/forma-studio/actions) for hosted test results and deployment history, and [Pages](https://spqr2024.github.io/forma-studio/) for the interactive showcase. Physical phones and external delivery services are outside this local report. The Lighthouse figures below refer to the previously measured Next.js showcase.
 
 ## Regression checks
 

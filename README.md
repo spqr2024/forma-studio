@@ -2,6 +2,10 @@
 
 # Forma Studio
 
+[**Live website**](https://spqr2024.github.io/forma-studio/) &nbsp; / &nbsp; [**Interactive floor plan**](https://spqr2024.github.io/forma-studio/en/?room=1&cut=45#walk) &nbsp; / &nbsp; [**Ukrainian edition**](https://spqr2024.github.io/forma-studio/uk/)
+
+[![Application tests](https://github.com/spqr2024/forma-studio/actions/workflows/check.yml/badge.svg)](https://github.com/spqr2024/forma-studio/actions/workflows/check.yml) [![Pages deployment](https://github.com/spqr2024/forma-studio/actions/workflows/pages.yml/badge.svg)](https://github.com/spqr2024/forma-studio/actions/workflows/pages.yml)
+
 **A bilingual architecture portfolio that turns a favourite room into a priced design brief.**
 
 [Watch the 24-second preview](portfolio/short.mp4) · [Explore the case study](portfolio/CASE.md) · [Run locally](#run-locally) · [Verification](PROJECT_STATUS.md)

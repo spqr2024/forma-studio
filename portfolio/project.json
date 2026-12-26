@@ -19,5 +19,7 @@
   "preview": "short.mp4",
   "presentation": "index.html",
   "caseStudy": "CASE.md",
+  "liveUrl": "https://spqr2024.github.io/forma-studio/",
+  "repository": "https://github.com/spqr2024/forma-studio",
   "demoPath": "en/?room=1&cut=45#walk"
 }
