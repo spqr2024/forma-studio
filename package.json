@@ -1,0 +1,39 @@
+{
+  "name": "forma-studio",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "dependencies": {
+    "@fontsource-variable/lora": "5.3.1",
+    "@fontsource-variable/manrope": "5.3.2",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "lighthouse": "13.9.1",
+    "next": "16.5.3",
+    "playwright": "1.66.1",
+    "prettier": "3.10.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "0.35.6",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "pages:build": "node scripts/pages.mjs",
+    "pages:test": "node tests/pages.mjs",
+    "pages:preview": "node scripts/preview.mjs",
+    "build": "next build --webpack",
+    "start": "node run.mjs",
+    "test": "node --test tests/unit.mjs tests/storage.mjs tests/limits.mjs",
+    "e2e": "node tests/browser.mjs",
+    "reset": "node reset.mjs",
+    "audit": "node tests/audit.mjs",
+    "images": "node scripts/images.mjs",
+    "retry": "node scripts/retry.mjs",
+    "handoff": "node tests/handoff.mjs",
+    "devices": "node tests/devices.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

@@ -1,0 +1,198 @@
+.feature,
+.sheets,
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1.18fr;
+  gap: 6vw;
+  align-items: center;
+  position: relative;
+}
+.feature.reverse {
+  grid-template-columns: 1.18fr 1fr;
+}
+.reverse img {
+  grid-row: 1;
+  grid-column: 1;
+}
+.feature img {
+  height: clamp(390px, 38vw, 760px);
+}
+.feature h3 {
+  font-size: clamp(36px, 4vw, 78px);
+  margin: 20px 0;
+}
+.feature aside,
+.steps aside {
+  font-size: 14px;
+  color: #53564c;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin: 24px 0;
+}
+.feature .textlink,
+.serviceRow .textlink {
+  display: inline-block;
+  margin-top: 12px;
+  font-weight: 750;
+}
+.anchor {
+  position: absolute;
+  top: -30px;
+}
+.serviceList .feature + .feature {
+  margin-top: 7vw;
+}
+.steps,
+.summaryServices {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2vw;
+}
+.steps > div {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.steps h3 {
+  margin-top: 32px;
+}
+.steps p,
+.serviceRow p {
+  font-size: 16px;
+}
+.summaryServices {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.serviceRow {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: end;
+  gap: 26px;
+  position: relative;
+}
+.serviceRow > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.serviceRow img {
+  aspect-ratio: 1.35;
+}
+.serviceRow h3 {
+  margin-top: 12px;
+}
+.serviceRow .textlink {
+  margin-top: auto;
+}
+.plans {
+  background: #ebe8de;
+  padding: 5vw;
+  margin-inline: calc(-1 * var(--pad));
+}
+.sheets,
+.compare {
+  grid-template-columns: 1fr 1fr;
+  gap: 3vw;
+  margin: 45px 0;
+}
+.sheets figure {
+  margin: 0;
+}
+.sheets svg {
+  width: 100%;
+  stroke: var(--ink);
+  fill: none;
+  stroke-width: 0.9;
+}
+.sheets text {
+  stroke: none;
+  fill: var(--ink);
+  font: 12px monospace;
+}
+figcaption {
+  padding-top: 15px;
+  border-top: 1px solid #929287;
+  font: 14px monospace;
+}
+.compare {
+  align-items: stretch;
+  gap: 1px;
+}
+.compare div {
+  padding: 4vw;
+  background: #ebe8df;
+}
+.compare div + div {
+  background: var(--ink);
+  color: white;
+}
+.faq details {
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+.faq summary {
+  list-style: none;
+  font: 400 clamp(22px, 2vw, 40px) var(--serif);
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+.faq summary:after {
+  content: "+";
+}
+.faq [open] summary:after {
+  content: "−";
+}
+@media (max-width: 960px) {
+  .steps {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+}
+@media (max-width: 760px) {
+  .feature,
+  .feature.reverse,
+  .summaryServices,
+  .sheets,
+  .compare {
+    grid-template-columns: 100%;
+    gap: 28px;
+  }
+  .feature img,
+  .reverse img {
+    grid-row: 1;
+    height: 72vw;
+  }
+  .feature h2,
+  .feature h3 {
+    margin: 14px 0 20px;
+  }
+  .serviceList .feature + .feature {
+    margin-top: 64px;
+  }
+  .summaryServices {
+    gap: 48px;
+  }
+  .plans,
+  .compare div {
+    padding: 42px 20px;
+  }
+  .compare {
+    gap: 0;
+  }
+  .sheets {
+    gap: 42px;
+  }
+}
+@media (max-width: 540px) {
+  .steps {
+    grid-template-columns: 100%;
+    gap: 20px;
+  }
+  .steps h3 {
+    margin-top: 12px;
+  }
+  .steps aside {
+    margin-bottom: 0;
+  }
+}

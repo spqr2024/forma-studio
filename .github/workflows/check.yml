@@ -1,0 +1,41 @@
+name: Verify Forma Studio
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      BROWSER_CHANNEL: chromium
+      DEMO_MODE: "true"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.24.0
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium webkit
+      - name: Exercise desktop and mobile flows
+        run: |
+          node run.mjs &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 15 --retry-connrefused --retry-delay 1 -fsS -o /dev/null http://127.0.0.1:3000/en
+          pnpm e2e
+          pnpm devices
+          pnpm handoff
+          node tests/network.mjs
+      - run: node tests/presentation.mjs
+      - run: pnpm run pages:build
+      - run: pnpm run pages:test

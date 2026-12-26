@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Forma Studio · Portfolio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #24271f;
+      color: white;
+      font: 16px system-ui;
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-content: center;
+      gap: 16px;
+    }
+    img {
+      width: min(100vw, calc((100svh - 110px) * 16 / 9));
+      display: block;
+    }
+    nav {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    a,
+    button {
+      color: inherit;
+      font: inherit;
+    }
+    button {
+      padding: 10px 15px;
+      background: none;
+      border: 1px solid #aaa;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #993e24;
+    }
+    a {
+      margin: 0 5px;
+    }
+    output {
+      font-variant-numeric: tabular-nums;
+    }
+
+    article {
+      display: none;
+    }
+    @media (max-width: 740px) and (orientation: portrait) {
+      body {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: #faf9f5;
+        color: #252720;
+        gap: 0;
+      }
+      body > img {
+        display: none;
+      }
+      article {
+        display: block;
+        padding: 24px 6vw;
+      }
+      article small {
+        color: #993e24;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font: bold 12px Arial;
+      }
+      article h1 {
+        font: normal clamp(32px, 9vw, 50px)/1.1 Georgia;
+        margin: 18px 0 22px;
+        letter-spacing: -0.04em;
+      }
+      article img {
+        width: 100%;
+        max-height: 38svh;
+        object-fit: cover;
+      }
+      article p {
+        font: 17px/1.52 Arial;
+        margin: 16px 0 0;
+      }
+      nav {
+        position: sticky;
+        bottom: 0;
+        background: #252720;
+        color: white;
+        gap: 9px;
+        font-size: 14px;
+        padding: 14px 6px calc(14px + env(safe-area-inset-bottom));
+      }
+      nav a {
+        margin: 0 2px;
+      }
+    }
+  </style>
+  <img
+    src="../cover.jpg"
+    alt="Forma Studio · Bilingual architecture portfolio"
+  />
+  <article aria-live="polite">
+    <small></small>
+    <h1></h1>
+    <img alt="" />
+    <p></p>
+  </article>
+  <nav>
+    <button aria-label="Previous slide">←</button
+    ><output aria-live="polite">1 / 8</output
+    ><button aria-label="Next slide">→</button
+    ><a href="short.mp4">24s preview</a><a href="../demo.mp4">Full tour</a>
+  </nav>
+  <script>
+    const slides = [
+      ["../cover", "Forma Studio · Bilingual architecture portfolio"],
+      ["brief", "From a reference to a design brief"],
+      ["interactive", "Interactive drawing and interior comparison"],
+      ["projects", "Six architectural concepts"],
+      ["fees", "The fee calculator"],
+      ["responsive", "English and Ukrainian across devices"],
+      ["intake", "Server validation and delivery"],
+      ["results", "Local verification"],
+    ];
+    const stories = [
+      [
+        "Forma Studio",
+        "3",
+        "I designed and built a bilingual website for a fictional Kyiv architecture practice. Start with a room you like and leave with a priced brief.",
+      ],
+      [
+        "What would it cost?",
+        "30",
+        "A visitor may have only a photo and a rough floor area. The studio needs a reference, scope and timeline. A guided enquiry connects the two.",
+      ],
+      [
+        "From line to light",
+        "39",
+        "Select a room in Podil or Rill and slide between a drawing and its matching interior. The shared link remembers both the room and the split.",
+      ],
+      [
+        "Six spaces, six decisions",
+        "40",
+        "Filter by area and type. In Rill, a recessed pickup point keeps the entrance clear. In Podil, a glazed partition brings daylight into the hall.",
+      ],
+      [
+        "A fee before a call",
+        "41",
+        "An 80 m² interior at $30 per m² with the extended package comes to $3,000. The upper estimate of $3,450 allows 15% for complexity.",
+      ],
+      [
+        "Keep your place",
+        "43",
+        "Switch from English to Ukrainian. The room, photo and estimate stay selected. On a phone the budget stays visible until you reach the contact form.",
+      ],
+      [
+        "One saved enquiry",
+        "42",
+        "The server checks the price and saves a unique request. The local receiver can retry delivery independently of the visitor confirmation.",
+      ],
+      [
+        "Tested on two engines",
+        "44",
+        "Checks cover 24 localized routes, keyboard input, simulated touch and a failed connection followed by a successful retry. All tests use a local demo.",
+      ],
+    ];
+    const article = document.querySelector("article");
+    const image = document.querySelector("img");
+    let current = 0;
+    function move(delta) {
+      current = (current + delta + slides.length) % slides.length;
+      image.src = slides[current][0] + ".jpg";
+      image.alt = slides[current][1];
+      const [title, photo, copy] = stories[current];
+      article.querySelector("small").textContent =
+        "Forma Studio　/　0" + (current + 1);
+      article.querySelector("h1").textContent = title;
+      article.querySelector("img").src =
+        current === 2 ? "walk.jpg" : "../public/" + photo + ".webp";
+      article.querySelector("p").textContent = copy;
+      document.querySelector("output").textContent =
+        current + 1 + " / " + slides.length;
+    }
+    document
+      .querySelectorAll("button")
+      .forEach((b, i) => (b.onclick = () => move(i ? 1 : -1)));
+    document.onkeydown = (e) => {
+      if (e.key === "ArrowLeft") move(-1);
+      if (e.key === "ArrowRight") move(1);
+    };
+    let start;
+    move(0);
+    document.ontouchstart = (e) => {
+      start = e.touches[0].clientX;
+    };
+    document.ontouchend = (e) => {
+      const dx = e.changedTouches[0].clientX - start;
+      if (Math.abs(dx) > 50) move(dx < 0 ? 1 : -1);
+    };
+  </script>
+</html>

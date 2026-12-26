@@ -1,0 +1,55 @@
+name: Deploy Forma Studio
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: forma-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    permissions:
+      contents: read
+      pages: read
+    if: github.event_name == 'workflow_dispatch' || vars.FORMA_PAGES == 'enabled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.24.0
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/configure-pages@v5
+        id: site
+      - name: Render and verify static site
+        env:
+          PAGES_PREFIX: ${{ steps.site.outputs.base_path }}
+          PAGES_ORIGIN: ${{ steps.site.outputs.origin }}
+          BROWSER_CHANNEL: chromium
+        run: |
+          pnpm test
+          pnpm run pages:build
+          pnpm exec playwright install --with-deps chromium
+          pnpm run pages:test
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish verified preview
+        id: deployment
+        uses: actions/deploy-pages@v4

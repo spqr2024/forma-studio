@@ -1,0 +1,315 @@
+form {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 7vw;
+}
+fieldset {
+  padding: 24px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+  margin: 0;
+}
+legend {
+  padding-right: 14px;
+}
+fieldset label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 22px;
+}
+fieldset p {
+  font-size: 15px;
+  margin: 0 0 24px;
+}
+fieldset input:not([type="radio"], [type="checkbox"], [type="range"]),
+textarea,
+fieldset select {
+  width: 100%;
+  font-size: 16px;
+  display: block;
+  background-color: transparent;
+  border: 1px solid #a29e91;
+  padding: 12px 14px;
+  margin-top: 7px;
+  border-radius: 0;
+  font-weight: 500;
+}
+textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+fieldset input {
+  accent-color: var(--accent);
+}
+fieldset input[type="checkbox"] {
+  vertical-align: middle;
+  width: 20px;
+  height: 20px;
+}
+fieldset a {
+  text-decoration: underline;
+}
+.options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+.options label {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: start;
+  position: relative;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  padding: 17px;
+  overflow-wrap: anywhere;
+}
+.options label:has(:checked) {
+  border-color: var(--accent);
+  background: #f3e9de;
+  color: #86371f;
+}
+.options input {
+  position: absolute;
+  top: 12px;
+  right: 10px;
+  width: 16px;
+  height: 16px;
+}
+fieldset .area {
+  margin: 22px 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+fieldset .area input[type="number"] {
+  width: 110px;
+  text-align: center;
+  margin: 0;
+}
+input[type="range"] {
+  width: 100%;
+  cursor: pointer;
+}
+.tiers {
+  grid-template-columns: 1fr 1fr;
+  margin: 25px 0;
+}
+.tiers label {
+  padding-right: 35px;
+}
+.tiers span {
+  font-size: 13px;
+  font-weight: 500;
+}
+.total,
+.success {
+  background: #272922;
+  color: white;
+  padding: clamp(20px, 3vw, 60px);
+  margin-top: 25px;
+}
+.total output {
+  display: block;
+  font-size: clamp(32px, 3.4vw, 70px);
+  margin: 14px 0 22px;
+}
+.total p {
+  font-size: 13px;
+  color: #d7d5ca;
+  margin: 12px 0 0;
+}
+.reference {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin-bottom: 22px;
+}
+.reference img {
+  width: 82px;
+  height: 65px;
+}
+.success aside {
+  margin: 24px 0;
+  padding: 24px 0;
+  border-block: 1px solid #fff5;
+}
+.success small {
+  color: #ffbb98;
+}
+strong,
+[role="alert"] {
+  display: block;
+  margin: 10px 0;
+  font-size: 14px;
+  color: #993324;
+}
+[aria-invalid="true"] {
+  outline: 2px solid var(--accent);
+}
+@media (max-width: 960px) {
+  form {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+  .total output {
+    font-size: 42px;
+  }
+}
+@media (max-width: 550px) {
+  .options {
+    grid-template-columns: 100%;
+    gap: 8px;
+  }
+  .options label {
+    padding: 12px 44px 12px 12px;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+  }
+  .options input {
+    top: calc(50% - 11px);
+  }
+  .tiers label {
+    flex-direction: column;
+    align-items: start;
+    gap: 4px;
+  }
+  .total output {
+    font-size: clamp(26px, 8vw, 40px);
+  }
+}
+
+.precision {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 14px;
+}
+.precision button,
+.pin {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  font-size: 21px;
+}
+.precision input {
+  grid-column: 2;
+  grid-row: 1;
+  height: 44px;
+  margin: 0;
+}
+.demoNote {
+  display: grid;
+  gap: 4px;
+  background: #efede4;
+  padding: 16px 20px;
+  border-left: 3px solid var(--accent);
+  font-size: 14px;
+  margin: 0 0 24px;
+}
+.demoNote b {
+  color: var(--accent);
+}
+.scopeColumn {
+  min-width: 0;
+}
+.feeBar {
+  display: none;
+}
+.scopeGroup {
+  margin-top: 48px;
+}
+.scopeGroup > h3 {
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+@media (max-width: 960px) {
+  .feeBar {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    background: var(--ink);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    margin-inline: calc(-1 * var(--pad));
+    box-shadow: 0 -5px 20px #0001;
+  }
+  .feeBar b {
+    display: block;
+    font-size: clamp(16px, 4.5vw, 21px);
+  }
+  .feeBar small {
+    color: #f4c9ae;
+  }
+  .feeBar a {
+    padding: 12px;
+    color: var(--ink);
+    background: var(--paper);
+    font-size: 14px;
+  }
+  form :is(input, textarea, select, button, a) {
+    scroll-margin-bottom: 110px;
+  }
+  #brief {
+    scroll-margin-top: 20px;
+  }
+}
+
+.printSummary {
+  display: none;
+}
+.printFee {
+  margin-top: 16px;
+  min-height: 44px;
+}
+@media print {
+  @page {
+    margin: 20mm;
+  }
+  body:has(.total)
+    :is(
+      header,
+      footer,
+      .heading,
+      .feeBar,
+      #brief,
+      .scopeColumn fieldset > :not(.total)
+    ) {
+    display: none !important;
+  }
+  body:has(.total),
+  form,
+  .scopeColumn,
+  .scopeColumn fieldset,
+  .total {
+    display: block;
+    padding: 0;
+    border: 0;
+    margin: 0;
+    background: white;
+    color: black;
+  }
+  .printSummary {
+    display: block;
+    margin-bottom: 32px;
+  }
+  .printSummary h2 {
+    font-size: 36pt;
+  }
+  .total p {
+    color: #333;
+    font-size: 12pt;
+  }
+  .total output {
+    font-size: 29pt;
+  }
+}

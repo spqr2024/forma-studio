@@ -1,0 +1,23 @@
+{
+  "slug": "forma-studio",
+  "title": "Forma Studio",
+  "description": "Explore a bilingual architecture portfolio, reveal interiors from line drawings and estimate a design fee.",
+  "role": "Interface design and full-stack development",
+  "type": "Independent portfolio concept",
+  "stack": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "SQLite",
+    "Playwright"
+  ],
+  "languages": [
+    "en",
+    "uk"
+  ],
+  "cover": "../cover.jpg",
+  "preview": "short.mp4",
+  "presentation": "index.html",
+  "caseStudy": "CASE.md",
+  "demoPath": "en/?room=1&cut=45#walk"
+}

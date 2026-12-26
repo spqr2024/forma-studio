@@ -1,0 +1,12 @@
+.git
+.env*
+node_modules
+.next
+*.sqlite*
+*.log
+*.mp4
+tmp*
+recordings
+portfolio
+
+dist

@@ -1,0 +1,17 @@
+node_modules
+.next
+.env*
+!.env.example
+*.sqlite*
+*.log
+*.tsbuildinfo
+next-env.d.ts
+/sheet*
+photos.mjs
+tmp*
+recordings
+
+tests/tmp.mjs
+
+
+/dist/
