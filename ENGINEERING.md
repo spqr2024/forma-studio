@@ -18,7 +18,7 @@ Localized pages → URL filters → project reference → calculator → POST /a
 - lib/content.ts holds the six fictional concepts. lib/quote.ts defines the rate card, packages and validation rules. scripts/images.mjs regenerates responsive WebP variants via pnpm images.
 - The event uses request_id as event_id and includes source, UTC creation time and both computed estimates. The server accepts JSON only, up to 16 KiB. The Node entrypoint accepts 20 POST attempts per client per minute per process. Unknown fields are rejected. See tests/storage.mjs for a complete request.
 - HTTP responses include 201 for a new lead, 200 for a replay, 409 for changed content with the same key, 413 for an oversized body, 415 for unsupported media, 422 for invalid data, 429 for throttling and 503 if persistence fails.
-- With empty WEBHOOK_URL the receiver is a unique local table. Otherwise set the full webhook URL and WEBHOOK_SECRET (x-webhook-secret). HTTP 200 or 202 acknowledges delivery. Delays start at 5 seconds and double. After eight failures the row enters manual review. Correct the endpoint, then run `pnpm retry F-00001` with the actual number. Use an idempotent receiver. Previously delivered entries are never replayed by this command.
+- Version 1.1 pins the destination and validates receipts. See [delivery and recovery](docs/LEADFLOW_CONTRACT.md) for migration, errors, leases and retries.
 
 ## Two rendering targets
 

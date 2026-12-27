@@ -1,4 +1,5 @@
 "use client";
+import { Journey } from "./Journey";
 import { siteLink, staticDemo } from "./paths";
 
 import { useState, useRef, useEffect, FormEvent } from "react";
@@ -51,6 +52,7 @@ export function Brief({
     [lead, setLead] = useState("");
   const lock = useRef(false),
     id = useRef("");
+  const [urgent, setUrgent] = useState(false);
   const fixed = service === "consultation",
     price = quote(service, Number(area), tier);
   const key = (staticDemo ? "forma-preview-v1-" : "forma-brief-v2-") + project;
@@ -163,6 +165,7 @@ export function Brief({
     }
     if (staticDemo) {
       save(form);
+      setUrgent(timeline === "within_30_days");
       setLead(t("Estimate preview", "Попередній розрахунок"));
       window.scrollTo(0, 0);
       return;
@@ -238,6 +241,9 @@ export function Brief({
         {w ? w.title + " / " : ""}
         {services[serviceIndex][l]}　{cost}
       </aside>
+      {staticDemo && price && (
+        <Journey l={l} service={service} budget={price[0]} urgent={urgent} />
+      )}
       {staticDemo && (
         <a className="textlink" href="" style={{ marginRight: 24 }}>
           {t("Edit estimate", "Змінити розрахунок")}
@@ -433,8 +439,7 @@ export function Brief({
               type="button"
               onClick={() => window.print()}
             >
-              {t("Print or save as PDF", "Друк розрахунку / Зберегти PDF")}{" "}
-              ↗
+              {t("Print or save as PDF", "Друк розрахунку / Зберегти PDF")} ↗
             </button>
           )}
         </fieldset>

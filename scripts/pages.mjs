@@ -65,7 +65,7 @@ for (const locale of ["en", "uk"]) {
     const url = prefix + "/" + locale + "/" + (path ? path + "/" : "");
     const dir = out + url.slice(prefix.length);
     await mkdir(dir, { recursive: true });
-    const html = `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(meta.title)}</title><meta name="description" content="${escape(meta.description)}"><meta property="og:title" content="${escape(meta.title)}"><meta property="og:image" content="${origin + prefix}/cover.jpg">${origin ? '<link rel="canonical" href="' + origin + url + '">' : ""}<link rel="icon" href="${prefix}/icon.svg"><link rel="stylesheet" href="${prefix}/site.css"><script type="module" src="${prefix}/site.js"></script></head><body><div id="site">${markup}</div></body></html>`;
+    const html = `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(meta.title)}</title><meta name="description" content="${escape(meta.description)}"><meta property="og:title" content="${escape(meta.title)}"><meta property="og:image" content="${origin + prefix}/cover.jpg">${origin ? '<link rel="canonical" href="' + origin + url + '">' : ""}${origin ? ["en", "uk"].map((lang) => `<link rel="alternate" hreflang="${lang}" href="${origin + prefix}/${lang}/${path ? path + "/" : ""}">`).join("") : ""}<meta property="og:description" content="${escape(meta.description)}"><meta property="og:type" content="website"><link rel="icon" href="${prefix}/icon.svg"><link rel="stylesheet" href="${prefix}/site.css"><script type="module" src="${prefix}/site.js"></script></head><body><div id="site">${markup}</div></body></html>`;
     await writeFile(dir + "index.html", html);
     if (locale === "en" && !path) await writeFile(out + "/index.html", html);
   }
@@ -83,3 +83,21 @@ for (const name of ["manrope", "lora"]) {
   await copyFile(dir + "/LICENSE", out + "/fonts/" + name + "-LICENSE.txt");
 }
 console.log("Rendered", 2 * routes.length, "pages under", prefix || "/");
+
+if (origin) {
+  const urls = ["en", "uk"].flatMap((lang) =>
+    routes.map(
+      (path) => origin + prefix + "/" + lang + "/" + (path ? path + "/" : ""),
+    ),
+  );
+  await writeFile(
+    out + "/sitemap.xml",
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+      urls.map((url) => "<url><loc>" + url + "</loc></url>").join("") +
+      "</urlset>",
+  );
+  await writeFile(
+    out + "/robots.txt",
+    "User-agent: *\nAllow: /\nSitemap: " + origin + prefix + "/sitemap.xml\n",
+  );
+}

@@ -57,3 +57,7 @@ At 360 × 780 the sticky fee panel covered about two thirds of the submit button
 - Connect an approved intake endpoint to the retry queue. The supplied demo uses a local receiver.
 
 This is a self-initiated concept. Verification covers software behaviour. Lead conversion and revenue have not been measured.
+
+## From brief to manager
+
+In the [sample estimator](https://spqr2024.github.io/forma-studio/en/estimate/), a $3,000 lower estimate contributes 40 points. A start within a month contributes 30 and a known service adds 20. Extending the timeline lowers priority from A to B. The preview models the handoff without contacting a CRM. On the server a saved brief and a confirmed delivery are separate states. This lets a studio recover an interrupted handoff without asking the visitor to start again.

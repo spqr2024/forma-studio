@@ -1,3 +1,4 @@
+import { transmit } from "./delivery.ts";
 import { DatabaseSync } from "node:sqlite";
 import { quote, invalid } from "./quote.ts";
 type Row = Record<string, string | number>;
@@ -56,6 +57,61 @@ export async function init() {
   await query(
     "CREATE TABLE IF NOT EXISTS receiver(key TEXT PRIMARY KEY,event TEXT)",
   );
+  await migrate();
+}
+const columns: Record<string, string> = {
+  error_kind: "TEXT DEFAULT ''",
+  http_status: "INTEGER DEFAULT 0",
+  last_attempt: "INTEGER DEFAULT 0",
+  reason: "TEXT DEFAULT ''",
+  manual_reason: "TEXT DEFAULT ''",
+  lease: "TEXT DEFAULT ''",
+  total_attempts: "INTEGER DEFAULT 0",
+  destination: "TEXT DEFAULT ''",
+};
+let ready = "";
+async function migrate() {
+  const target = process.env.LIBSQL_URL || "sqlite";
+  if (ready === target) return;
+  const names = async () =>
+    new Set((await query("PRAGMA table_info(leads)")).map((r) => r.name));
+  const present = await names();
+  for (const [name, type] of Object.entries(columns)) {
+    if (present.has(name)) continue;
+    try {
+      await query("ALTER TABLE leads ADD COLUMN " + name + " " + type);
+    } catch (e) {
+      if (!(await names()).has(name)) throw e;
+    }
+  }
+  await query(
+    "UPDATE leads SET total_attempts=attempt WHERE total_attempts<attempt",
+  );
+  await query("CREATE INDEX IF NOT EXISTS queue_due ON leads(state,due,id)");
+  await query(
+    "CREATE TABLE IF NOT EXISTS history(seq INTEGER PRIMARY KEY,lead INTEGER,state TEXT,at_ms INTEGER,attempt INTEGER,error_kind TEXT,http_status INTEGER,reason TEXT)",
+  );
+  await query("CREATE INDEX IF NOT EXISTS history_lead ON history(lead,seq)");
+  for (const action of ["INSERT", "UPDATE OF state"]) {
+    await query(
+      "CREATE TRIGGER IF NOT EXISTS record_" +
+        action.split(" ")[0] +
+        " AFTER " +
+        action +
+        " ON leads BEGIN INSERT INTO history(lead,state,at_ms,attempt,error_kind,http_status,reason) VALUES(NEW.id,NEW.state,CAST((julianday('now')-2440587.5)*86400000 AS INTEGER),NEW.total_attempts,NEW.error_kind,NEW.http_status,NEW.reason); END",
+    );
+  }
+  await query(
+    "INSERT INTO history(lead,state,at_ms,attempt,reason) SELECT id,state,?,total_attempts,'Migration snapshot' FROM leads WHERE NOT EXISTS(SELECT 1 FROM history WHERE lead=leads.id)",
+    Date.now(),
+  );
+  ready = target;
+}
+function destination() {
+  return (
+    process.env.DELIVERY_MODE ||
+    (process.env.WEBHOOK_URL ? "leadflow" : "local")
+  );
 }
 export async function accept(data: unknown) {
   const b = ((typeof data === "object" && data) || {}) as Record<
@@ -81,10 +137,11 @@ export async function accept(data: unknown) {
     estimate_max_usd,
   });
   const [added] = await query(
-    "INSERT INTO leads(key,body,event) VALUES(?,?,?) ON CONFLICT(key) DO NOTHING RETURNING id",
+    "INSERT INTO leads(key,body,event,destination) VALUES(?,?,?,?) ON CONFLICT(key) DO NOTHING RETURNING id",
     key,
     body,
     event,
+    destination(),
   );
   const row =
     added ?? (await query("SELECT id,body FROM leads WHERE key=?", key))[0];
@@ -98,57 +155,73 @@ export async function accept(data: unknown) {
 export async function retryManual(id: number) {
   await init();
   return query(
-    "UPDATE leads SET attempt=0,due=0,state='queued',log=log||? WHERE id=? AND state='manual' RETURNING id",
+    "UPDATE leads SET attempt=0,due=0,state='queued',manual_reason='',reason='Operator retry',error_kind='',http_status=0,log=log||? WHERE id=? AND state='manual' RETURNING id",
     new Date().toISOString() + " operator retry\n",
     id,
   );
 }
 export async function deliver(now = Date.now()) {
   await init();
+  const lease = crypto.randomUUID();
   const [job] = await query(
-    "UPDATE leads SET state='sending',attempt=attempt+1,due=? WHERE id=(SELECT id FROM leads WHERE state IN ('queued','retry','sending') AND due<=? ORDER BY due,id LIMIT 1) RETURNING *",
+    "UPDATE leads SET state='sending',attempt=attempt+1,total_attempts=total_attempts+1,last_attempt=?,lease=?,due=?,destination=CASE WHEN destination='' THEN ? ELSE destination END,log=log||CASE WHEN state='sending' THEN 'expired lease recovered ' ELSE '' END WHERE id=(SELECT id FROM leads WHERE state IN ('queued','retry','sending') AND due<=? ORDER BY due,id LIMIT 1) RETURNING *",
+    now,
+    lease,
     now + 30000,
+    destination(),
     now,
   );
   if (!job) return false;
-  const { WEBHOOK_URL: url, WEBHOOK_SECRET: secret } = process.env;
-  let ok = false;
-  try {
-    if (url) {
-      if (!secret) throw Error("Missing secret");
-      const res = await fetch(url, {
-        method: "POST",
-        headers: {
-          "x-webhook-secret": secret,
-          "content-type": "application/json",
-        },
-        body: String(job.event),
-        signal: AbortSignal.timeout(5000),
-        redirect: "error",
-      });
-      ok = [200, 202].includes(res.status);
-    } else {
-      await query(
-        "INSERT OR IGNORE INTO receiver VALUES(?,?)",
-        job.key,
-        job.event,
-      );
-      ok = true;
-    }
-  } catch {}
-  const state = ok ? "sent" : Number(job.attempt) >= 8 ? "manual" : "retry";
+  let result: Awaited<ReturnType<typeof transmit>>;
+  if (job.destination === "local") {
+    await query(
+      "INSERT OR IGNORE INTO receiver VALUES(?,?)",
+      job.key,
+      job.event,
+    );
+    result = { error: "", reason: "", code: 0, retry: false };
+  } else {
+    result = await transmit(
+      job.destination === "leadflow" ? process.env.WEBHOOK_URL : undefined,
+      process.env.WEBHOOK_SECRET,
+      String(job.event),
+      String(job.key),
+      now,
+    );
+  }
+  const n = Number(job.attempt);
+  const state = !result.error
+    ? "sent"
+    : result.retry && n < 8
+      ? "retry"
+      : "manual";
+  const wait = Math.min(
+    3600000,
+    Math.round(5000 * 2 ** Math.min(n - 1, 10) * (1 + Math.random() * 0.12)),
+  );
+  const due = state === "retry" ? now + Math.max(wait, result.after || 0) : 0;
+  const manual =
+    state === "manual"
+      ? (result.retry ? "Attempts exhausted: " : "") + result.reason
+      : "";
   await query(
-    "UPDATE leads SET state=?,due=?,log=log||? WHERE key=? AND attempt=?",
+    "UPDATE leads SET state=?,due=?,lease='',error_kind=?,http_status=?,reason=?,manual_reason=?,log=log||? WHERE key=? AND state='sending' AND lease=?",
     state,
-    now + Math.min(3600000, 5000 * 2 ** Math.min(10, Number(job.attempt) - 1)),
+    due,
+    result.error,
+    result.code,
+    result.reason,
+    manual,
     new Date(now).toISOString() +
       " " +
-      (url ? "webhook" : "local") +
+      job.destination +
       " " +
       state +
+      " " +
+      result.error +
       "\n",
     job.key,
-    job.attempt,
+    lease,
   );
   return true;
 }

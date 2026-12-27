@@ -313,3 +313,88 @@ strong,
     font-size: 29pt;
   }
 }
+
+.journey {
+  margin: 0 0 32px;
+  border-bottom: 1px solid #fff5;
+  padding-bottom: 16px;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.journey summary {
+  cursor: pointer;
+  min-height: 46px;
+  font-size: 1.18em;
+}
+.journey summary span {
+  color: #ffbb98;
+  margin-left: 0.5em;
+}
+.journey .grade,
+.journey .path {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.journey .grade {
+  margin: 20px 0 12px;
+  justify-content: space-between;
+}
+.grade b {
+  font:
+    normal clamp(30px, 4vw, 54px) Georgia,
+    serif;
+}
+.scoreline {
+  background: #fff3;
+  height: 4px;
+}
+.scoreline i {
+  background: #ffbb98;
+  display: block;
+  height: 100%;
+}
+.journey label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  cursor: pointer;
+  margin: 8px 0;
+}
+.journey input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  accent-color: #ffbb98;
+}
+.journey .path button {
+  border: 1px solid #ffffff80;
+  flex: 1 1 125px;
+  min-height: 46px;
+  color: white;
+  padding: 8px;
+  font: inherit;
+}
+.journey button[aria-pressed="true"] {
+  background: #ffbb98;
+  color: #272922;
+}
+.journey p {
+  min-height: 4em;
+  color: #fff;
+  margin: 20px 0 0;
+  max-width: 55ch;
+}
+.journey :focus-visible,
+.success :focus-visible {
+  outline: 3px solid #ffbb98;
+}
+.dragHint {
+  display: block;
+  margin: 12px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #554437;
+}

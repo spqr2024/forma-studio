@@ -1,0 +1,170 @@
+{
+  "order": [
+    "Performance",
+    "Accessibility",
+    "SEO"
+  ],
+  "median": [
+    100,
+    100,
+    100
+  ],
+  "results": [
+    {
+      "date": "2026-12-27T13:22:33.683Z",
+      "version": "13.9.1",
+      "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+      "throttle": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "scores": [
+        100,
+        100,
+        100
+      ],
+      "issues": [
+        [
+          "max-potential-fid",
+          "200 ms"
+        ],
+        [
+          "interactive",
+          "4.2 s"
+        ],
+        [
+          "unused-javascript",
+          "Est savings of 60 KiB"
+        ],
+        [
+          "bf-cache",
+          "3 failure reasons"
+        ],
+        [
+          "image-delivery-insight",
+          "Est savings of 136 KiB"
+        ],
+        [
+          "legacy-javascript-insight",
+          "Est savings of 12 KiB"
+        ],
+        [
+          "network-dependency-tree-insight",
+          null
+        ],
+        [
+          "render-blocking-insight",
+          null
+        ]
+      ]
+    },
+    {
+      "date": "2026-12-27T13:22:41.447Z",
+      "version": "13.9.1",
+      "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+      "throttle": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "scores": [
+        99,
+        100,
+        100
+      ],
+      "issues": [
+        [
+          "max-potential-fid",
+          "220 ms"
+        ],
+        [
+          "interactive",
+          "4.1 s"
+        ],
+        [
+          "unused-javascript",
+          "Est savings of 60 KiB"
+        ],
+        [
+          "bf-cache",
+          "3 failure reasons"
+        ],
+        [
+          "image-delivery-insight",
+          "Est savings of 136 KiB"
+        ],
+        [
+          "legacy-javascript-insight",
+          "Est savings of 12 KiB"
+        ],
+        [
+          "network-dependency-tree-insight",
+          null
+        ],
+        [
+          "render-blocking-insight",
+          null
+        ]
+      ]
+    },
+    {
+      "date": "2026-12-27T13:22:48.866Z",
+      "version": "13.9.1",
+      "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+      "throttle": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "scores": [
+        100,
+        100,
+        100
+      ],
+      "issues": [
+        [
+          "max-potential-fid",
+          "210 ms"
+        ],
+        [
+          "interactive",
+          "4.2 s"
+        ],
+        [
+          "unused-javascript",
+          "Est savings of 60 KiB"
+        ],
+        [
+          "bf-cache",
+          "3 failure reasons"
+        ],
+        [
+          "image-delivery-insight",
+          "Est savings of 136 KiB"
+        ],
+        [
+          "legacy-javascript-insight",
+          "Est savings of 12 KiB"
+        ],
+        [
+          "network-dependency-tree-insight",
+          null
+        ],
+        [
+          "render-blocking-insight",
+          null
+        ]
+      ]
+    }
+  ]
+}

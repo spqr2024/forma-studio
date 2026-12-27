@@ -88,7 +88,8 @@ export function Cards({
   items,
   l,
   param = "",
-}: Props & { items: typeof works; param?: string }) {
+  heading: Heading = "h3",
+}: Props & { items: typeof works; param?: string; heading?: "h2" | "h3" }) {
   return (
     <div className="grid">
       {items.map((w) => (
@@ -101,9 +102,9 @@ export function Cards({
             />
             <span>{l ? "Відкрити" : "View concept"} ↗</span>
           </div>
-          <h3>
+          <Heading>
             {w.title} <span>↗</span>
-          </h3>
+          </Heading>
           <div>
             {types[w.type][l]}　 /　 {w.area} {l ? "м²" : "m²"}　 /　 {w.year}
           </div>
@@ -203,7 +204,7 @@ export function Catalog({
         )}
       </div>
       {items.length ? (
-        <Cards l={l} items={items} param={query(kind, area)} />
+        <Cards heading="h2" l={l} items={items} param={query(kind, area)} />
       ) : (
         <p role="status">
           {l

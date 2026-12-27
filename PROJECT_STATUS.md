@@ -52,4 +52,4 @@ These lab scores do not establish production performance, full accessibility or 
 
 ## Verification limits
 
-Physical iOS and Android devices, native keyboards, actual carrier networks, a deployed domain, live remote storage, a production CRM, Docker and hosted CI were not verified. The site remains local. No external notifications or publication. Concept visualizations and source photographs are described in SOURCES.md.
+The [site](https://spqr2024.github.io/forma-studio/) and [CI history](https://github.com/spqr2024/forma-studio/actions) are public. Physical devices, hosted libSQL, real CRM delivery and Docker remain outside these local checks. See [1.1 results](FORMA_STUDIO_1.1_REPORT.md).

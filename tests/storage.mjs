@@ -17,7 +17,11 @@ test("outage and restart-safe retry", async () => {
     if (restored && req.headers["x-webhook-secret"] === "test")
       received = JSON.parse(raw);
     res.writeHead(received ? 202 : 503);
-    res.end();
+    res.end(
+      received
+        ? JSON.stringify({ status: "accepted", event_id: received.event_id })
+        : "",
+    );
   });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   try {
@@ -39,7 +43,7 @@ test("outage and restart-safe retry", async () => {
     assert.equal((await query("select state from leads"))[0].state, "retry");
     restored = true;
     assert.equal(await deliver(5999), false);
-    await deliver(6000);
+    await deliver(6700);
     assert.equal(received.event_id, b.request_id);
     assert.equal(received.estimate_max_usd, 3450);
     assert.equal((await query("select state from leads"))[0].state, "sent");

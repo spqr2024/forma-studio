@@ -155,7 +155,7 @@ export default async function Page(p: Props) {
                 [t("Layout", "Планування"), work.plan[l]],
               ].map(([name, text]) => (
                 <article key={name}>
-                  <h3>{name}</h3>
+                  <h2 className="storyTitle">{name}</h2>
                   <p>{text}</p>
                 </article>
               ))}

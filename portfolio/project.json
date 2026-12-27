@@ -16,6 +16,8 @@
     "uk"
   ],
   "cover": "../cover.jpg",
+  "journey": "journey.webm",
+  "routing": "routing.jpg",
   "preview": "short.mp4",
   "presentation": "index.html",
   "caseStudy": "CASE.md",

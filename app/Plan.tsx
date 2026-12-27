@@ -471,6 +471,13 @@ export function Walk({
             }}
           />
         </div>
+        <span className="dragHint">
+          ↔　
+          {t(
+            "Drag the divider or use the arrow keys",
+            "Перетягніть роздільник або скористайтеся стрілками",
+          )}
+        </span>
         <div className="ends">
           <button onClick={() => move(100)}>{t("Drawing", "Креслення")}</button>
           <button onClick={() => move(50)}>50 / 50</button>

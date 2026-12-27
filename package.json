@@ -24,7 +24,7 @@
     "pages:preview": "node scripts/preview.mjs",
     "build": "next build --webpack",
     "start": "node run.mjs",
-    "test": "node --test tests/unit.mjs tests/storage.mjs tests/limits.mjs",
+    "test": "node --test tests/recovery.mjs tests/unit.mjs tests/storage.mjs tests/limits.mjs",
     "e2e": "node tests/browser.mjs",
     "reset": "node reset.mjs",
     "audit": "node tests/audit.mjs",

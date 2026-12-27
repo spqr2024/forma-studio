@@ -38,3 +38,7 @@ The image sets BIND_HOST=0.0.0.0 and DB_DIRECTORY=/data. Keep both values inside
 1. Run the frozen install and production build in README.md. Set SITE_URL consistently at build and runtime. Keep the supplied demo private until the owner authorizes release.
 2. For a phone check on a trusted private network, use a temporary local test origin over HTTPS with a trusted certificate. Test with fictional data. Check the numeric keyboard, focus after validation, portrait and landscape, and the comparison slider with a finger. Confirm a saved reference after switching locale. Restore loopback binding after testing.
 3. On an approved demo host, choose a persistent volume, enable demo mode, leave external integrations empty and verify the queue with a synthetic enquiry. Check the two localized home pages, the two interactive studies and canonical URLs. Never publish local database files.
+
+## Version 1.1 modes
+
+Static Showcase runs on Pages and models routing locally. Local Demo uses DEMO_MODE=true and DELIVERY_MODE=local. For LeadFlow Integration set DELIVERY_MODE=leadflow, WEBHOOK_URL=http://127.0.0.1:5678/webhook/leadflow/v1 and a matching WEBHOOK_SECRET. Restart the server with the new settings. Review the [contract](docs/LEADFLOW_CONTRACT.md) before upgrading. A project-level robots.txt cannot set crawler policy at the domain root.

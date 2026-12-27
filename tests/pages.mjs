@@ -73,6 +73,14 @@ try {
   await page.click("button[type=submit]");
   await page.waitForSelector(".success");
   assert.match(await page.innerText(".success"), /No data was sent/);
+  await page.click(".journey summary");
+  await page.waitForSelector('.grade b:text("90 / 100")');
+  await page.click(".journey input");
+  await page.waitForSelector('.grade b:text("60 / 100")');
+  for (const button of await page.locator(".path button").all()) {
+    await button.click();
+    assert.equal(await button.getAttribute("aria-pressed"), "true");
+  }
   await page.goto(base + "en/projects/");
   await page.selectOption("[name=type]", "0");
   await page.waitForFunction(

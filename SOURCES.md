@@ -44,3 +44,7 @@ Other numbered files are photographic references or unused source alternatives f
 Podil (39, 41, 43) and Rill (40, 42, 44) are additional AI concept views made with OpenAI image generation using 30 and 32 as references. The matching SVG perspectives are illustrative drawings. No claim of a built commission or measured construction detail.
 
 The animated comparison in portfolio/plan.gif was recorded from the working home-page SVG and the Podil entry view. No third-party video or music is embedded.
+
+## Routing preview
+
+The workflow previews are original browser captures from the synthetic Forma Studio demo. Provider names identify simulated destinations and imply no endorsement.

@@ -37,3 +37,7 @@ A frozen installation and production build from the extracted package passed six
 | Release | Local package only. Public release requires a separate decision. |
 
 See PROJECT_STATUS.md for recorded results and limitations. This fictional case has no independent numerical design rating.
+
+## Release 1.1
+
+[Baseline](AUDIT_BASELINE.md) · [Results](FORMA_STUDIO_1.1_REPORT.md) · [Hardware checklist](MOBILE_TEST_CHECKLIST.md). Earlier measurements above describe earlier builds.

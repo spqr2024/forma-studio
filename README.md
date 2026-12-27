@@ -16,6 +16,14 @@
 
 </div>
 
+## Follow a sample brief
+
+[Open the estimator](https://spqr2024.github.io/forma-studio/en/estimate/) · [Watch the 75-second journey](portfolio/journey.webm) · [Mobile view](portfolio/routing-mobile.jpg) · [Delivery contract](docs/LEADFLOW_CONTRACT.md) · [1.1 verification](FORMA_STUDIO_1.1_REPORT.md)
+
+Select **Interior**, **80 m²** and **Extended**. Confirm the sample and open **Follow this brief**. Toggle the 30-day start to move between 90 points (A) and 60 (B). Explore how the CRM, sheet and manager would receive the brief. This simulation runs entirely in the browser.
+
+![Interactive scoring with sample data](portfolio/routing.jpg)
+
 ## The brief
 
 A visitor knows which room they like but has no idea what a similar project might cost. The designer needs a reference, an approximate area and a timeline before the first call.

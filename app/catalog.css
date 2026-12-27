@@ -19,7 +19,7 @@
 .hero:after {
   content: "";
   background:
-    linear-gradient(#0b0e0c9e, transparent 34%, #100e0be0),
+    linear-gradient(#0b0e0cb8, #100e0b30 34%, #100e0be8),
     linear-gradient(90deg, #0d100f63, transparent 90%);
 }
 .intro,
@@ -105,10 +105,10 @@
   opacity: 1;
   transform: none;
 }
-.grid h3 {
+.grid :is(h2, h3) {
   margin: 20px 0 9px;
 }
-.grid h3 span {
+.grid :is(h2, h3) span {
   float: right;
   font: 26px Arial;
 }
@@ -366,4 +366,12 @@
     width: 25px;
     height: 25px;
   }
+}
+
+.story .storyTitle,
+.grid h2 {
+  font-size: clamp(26px, 2.55vw, 54px);
+}
+.story .storyTitle {
+  margin: 0;
 }
