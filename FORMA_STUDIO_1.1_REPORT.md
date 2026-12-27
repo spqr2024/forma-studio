@@ -24,6 +24,10 @@ The SQLite migration preserves rows and creates status history. Workers claim a 
 - /en/estimate — 94/100/100
 - /uk/estimate — 94/100/100
 
+## Hosted regression
+
+The first Linux run reported an unhandled transition cancellation during rapid filter changes. The catalog now handles the browser’s AbortError when a second transition supersedes the first. Browser error assertions remain enabled.
+
 ## Boundaries
 
 No physical phone, external libSQL, paid provider, live CRM or container claim. Storage pipeline tests use a stub. Only the local receiver and test webhook have been exercised at this stage. [Earlier release](AUDIT_BASELINE.md) and [file inventory](MANIFEST.txt).

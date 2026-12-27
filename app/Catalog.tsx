@@ -141,9 +141,14 @@ export function Catalog({
     if (
       document.startViewTransition &&
       !matchMedia("(prefers-reduced-motion:reduce)").matches
-    )
-      document.startViewTransition(change);
-    else change();
+    ) {
+      // A second filter can supersede the transition before its first frame.
+      const transition = document.startViewTransition(change);
+      transition.ready.catch((error: unknown) => {
+        if (!(error instanceof DOMException && error.name === "AbortError"))
+          throw error;
+      });
+    } else change();
   }
   const items = works.filter(
     (w) =>
